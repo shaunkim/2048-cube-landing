@@ -11,26 +11,27 @@
       :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #101112; color: #f5f4ef; }
       * { box-sizing: border-box; }
       html, body { margin: 0; min-height: 100%; }
-      body { min-height: 100dvh; display: flex; flex-direction: column; }
-      header { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem clamp(1rem, 3vw, 2.5rem); border-bottom: 1px solid #ffffff18; background: #101112; }
+      body { height: 100dvh; display: flex; flex-direction: column; }
+      header { min-height: 62px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem clamp(1rem, 3vw, 2.5rem); border-bottom: 1px solid #ffffff18; background: #101112; }
       .brand { display: flex; align-items: center; gap: .7rem; min-width: 0; }
       .mark { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; background: #282725; }
       .brand-name { font-weight: 720; letter-spacing: -.025em; white-space: nowrap; }
       .brand-note { color: #a4a29c; font-size: .82rem; margin-left: .25rem; }
-      nav { display: flex; align-items: center; gap: .55rem; }
+      nav { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
       a { color: inherit; text-decoration: none; }
       .nav-link { padding: .55rem .8rem; color: #c4c2bb; font-size: .9rem; border-radius: 8px; }
       .nav-link:hover { color: #fff; background: #ffffff12; }
+      .store-link { border: 1px solid #ffffff30; white-space: nowrap; }
       .open-link { padding: .58rem .9rem; background: #f3c969; color: #201a0c; font-size: .88rem; font-weight: 700; border-radius: 8px; white-space: nowrap; }
       .open-link:hover { background: #ffdc87; }
       main { flex: 1; min-height: 0; display: flex; }
-      iframe { display: block; border: 0; width: 100%; min-height: calc(100dvh - 62px); background: #101112; }
-      @media (max-width: 560px) {
-        header { min-height: 56px; padding-inline: .8rem; }
+      iframe { display: block; border: 0; width: 100%; background: #101112; }
+      @media (max-width: 640px) {
+        header { flex-wrap: wrap; gap: .5rem; padding-inline: .8rem; }
+        nav { width: 100%; gap: .35rem; }
         .brand-note, .home-link { display: none; }
         .mark { width: 32px; height: 32px; }
-        .open-link { padding: .53rem .68rem; font-size: .82rem; }
-        iframe { min-height: calc(100dvh - 56px); }
+        .open-link, .store-link { padding: .53rem .55rem; font-size: .875rem; }
       }
     </style>
   </head>
@@ -44,6 +45,8 @@
       <nav aria-label="Game links">
         <a class="nav-link home-link" href="https://www.lunaandsol.org/">Luna and Sol</a>
         <a class="open-link" href="https://shaunkim.github.io/2048-cube-web/" target="_blank" rel="noopener">Open full game</a>
+        <a class="nav-link store-link" href="https://apps.apple.com/us/app/2048/id6803536487" target="_blank" rel="noopener">App Store</a>
+        <a class="nav-link store-link" href="https://play.google.com/store/apps/details?id=com.shaunkim.game2048cube" target="_blank" rel="noopener">Google Play</a>
       </nav>
     </header>
     <main>
